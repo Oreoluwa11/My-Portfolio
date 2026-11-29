@@ -95,14 +95,14 @@ __turbopack_context__.s([
 ]);
 const SITE_CONFIG = {
     name: "Anoba Rahmat",
-    title: "Frontend Developer",
-    description: "Passionate about creating beautiful, responsive web experiences with modern technologies.",
-    url: "https://johndoe.dev",
-    ogImage: "/og-image.jpg",
+    title: "Frontend Engineer",
+    description: "Frontend Engineer building responsive, interactive and user-focused web and mobile applications with React, Next.js, TypeScript and Flutter.",
+    url: "https://anoba-rahmat.vercel.app",
+    email: "rahmatanoba1@gmail.com",
     links: {
-        github: "https://github.com/johndoe",
-        linkedin: "https://linkedin.com/in/johndoe",
-        twitter: "https://twitter.com/johndoe"
+        github: "https://github.com/Oreoluwa11",
+        linkedin: "https://www.linkedin.com/in/anoba-rahmat-042833286/",
+        x: "https://x.com/thattechhijabi_"
     }
 };
 const NAVIGATION_ITEMS = [
@@ -260,214 +260,190 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+const SECTION_IDS = [
+    "hero",
+    "about",
+    "skills",
+    "portfolio",
+    "services",
+    "resume",
+    "contact"
+];
+const navItems = [
+    {
+        name: "Home",
+        href: "#hero"
+    },
+    ...__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NAVIGATION_ITEMS"]
+];
 const Navigation = ()=>{
     _s();
     const [isOpen, setIsOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [isScrolled, setIsScrolled] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const activeSection = (0, __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$hooks$2f$useScrollSpy$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useScrollSpy"])([
-        'hero',
-        'about',
-        'skills',
-        'portfolio',
-        'services',
-        'resume',
-        'contact'
-    ]);
+    const activeSection = (0, __TURBOPACK__imported__module__$5b$project$5d2f$public$2f$hooks$2f$useScrollSpy$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useScrollSpy"])(SECTION_IDS);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "Navigation.useEffect": ()=>{
             const handleScroll = {
-                "Navigation.useEffect.handleScroll": ()=>{
-                    setIsScrolled(window.scrollY > 50);
-                }
+                "Navigation.useEffect.handleScroll": ()=>setIsScrolled(window.scrollY > 50)
             }["Navigation.useEffect.handleScroll"];
+            handleScroll();
             window.addEventListener("scroll", handleScroll);
             return ({
                 "Navigation.useEffect": ()=>window.removeEventListener("scroll", handleScroll)
             })["Navigation.useEffect"];
         }
     }["Navigation.useEffect"], []);
-    const navItems = [
-        {
-            name: "Home",
-            href: "#hero"
-        },
-        ...__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NAVIGATION_ITEMS"]
-    ];
     const scrollToSection = (href)=>{
-        const element = document.querySelector(href);
-        if (element) {
-            element.scrollIntoView({
-                behavior: "smooth"
-            });
-        }
+        document.querySelector(href)?.scrollIntoView({
+            behavior: "smooth"
+        });
         setIsOpen(false);
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
-        className: `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-[hsl(266_57%_8%)] backdrop-blur-md border-b border-border shadow-lg" : "bg-transparent"}`,
+        className: `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isOpen ? "bg-white/85 backdrop-blur-md border-b border-border shadow-sm" : "bg-transparent"}`,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "flex items-center justify-between h-16",
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex-shrink-0",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                onClick: ()=>scrollToSection("#hero"),
-                                className: "text-3xl font-bold text-white",
-                                children: [
-                                    "Anoba",
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "text-[hsl(271_67%_51%)]",
-                                        children: "Rahmat"
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/Navigation/Header.tsx",
-                                        lineNumber: 52,
-                                        columnNumber: 20
-                                    }, ("TURBOPACK compile-time value", void 0))
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/Navigation/Header.tsx",
-                                lineNumber: 48,
-                                columnNumber: 13
-                            }, ("TURBOPACK compile-time value", void 0))
-                        }, void 0, false, {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            onClick: ()=>scrollToSection("#hero"),
+                            className: "font-display text-2xl font-bold text-foreground",
+                            children: [
+                                "Anoba",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "text-primary",
+                                    children: "Rahmat"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/Navigation/Header.tsx",
+                                    lineNumber: 45,
+                                    columnNumber: 18
+                                }, ("TURBOPACK compile-time value", void 0))
+                            ]
+                        }, void 0, true, {
                             fileName: "[project]/components/Navigation/Header.tsx",
-                            lineNumber: 47,
+                            lineNumber: 41,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "hidden md:block",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "ml-10 flex items-baseline space-x-8",
-                                children: navItems.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        onClick: ()=>scrollToSection(item.href),
-                                        className: `text-white hover:text-[hsl(271_67%_51%)] px-3 py-2 text-sm font-medium transition-colors relative group ${activeSection === item.href.slice(1) ? 'text-[hsl(271_67%_51%)]' : ''}`,
-                                        children: [
-                                            item.name,
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "absolute bottom-0 left-0 w-full h-0.5 bg-[hsl(271_67%_51%)] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/Navigation/Header.tsx",
-                                                lineNumber: 68,
-                                                columnNumber: 19
-                                            }, ("TURBOPACK compile-time value", void 0))
-                                        ]
-                                    }, item.name, true, {
-                                        fileName: "[project]/components/Navigation/Header.tsx",
-                                        lineNumber: 60,
-                                        columnNumber: 17
-                                    }, ("TURBOPACK compile-time value", void 0)))
-                            }, void 0, false, {
-                                fileName: "[project]/components/Navigation/Header.tsx",
-                                lineNumber: 58,
-                                columnNumber: 13
-                            }, ("TURBOPACK compile-time value", void 0))
+                            className: "hidden lg:flex items-center gap-1",
+                            children: navItems.map((item)=>{
+                                const isActive = activeSection === item.href.slice(1);
+                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    onClick: ()=>scrollToSection(item.href),
+                                    className: `relative px-3 py-2 text-sm font-medium transition-colors ${isActive ? "text-primary" : "text-muted-foreground hover:text-primary"}`,
+                                    children: [
+                                        item.name,
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: `absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-primary transition-transform origin-left ${isActive ? "scale-x-100" : "scale-x-0"}`
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/Navigation/Header.tsx",
+                                            lineNumber: 61,
+                                            columnNumber: 19
+                                        }, ("TURBOPACK compile-time value", void 0))
+                                    ]
+                                }, item.name, true, {
+                                    fileName: "[project]/components/Navigation/Header.tsx",
+                                    lineNumber: 53,
+                                    columnNumber: 17
+                                }, ("TURBOPACK compile-time value", void 0));
+                            })
                         }, void 0, false, {
                             fileName: "[project]/components/Navigation/Header.tsx",
-                            lineNumber: 57,
+                            lineNumber: 49,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "hidden md:block",
+                            className: "hidden lg:block",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                                 onClick: ()=>scrollToSection("#contact"),
-                                className: "btn-glow px-6 py-2 text-sm font-semibold rounded-full",
+                                className: "btn-glow px-6 text-sm font-semibold rounded-full",
                                 children: "Hire Me"
                             }, void 0, false, {
                                 fileName: "[project]/components/Navigation/Header.tsx",
-                                lineNumber: 76,
+                                lineNumber: 73,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/components/Navigation/Header.tsx",
-                            lineNumber: 75,
+                            lineNumber: 72,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "md:hidden",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                onClick: ()=>setIsOpen(!isOpen),
-                                className: "text-white hover:text-[hsl(271_67%_51%)] p-2",
-                                children: isOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
-                                    size: 24
-                                }, void 0, false, {
-                                    fileName: "[project]/components/Navigation/Header.tsx",
-                                    lineNumber: 90,
-                                    columnNumber: 25
-                                }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Menu$3e$__["Menu"], {
-                                    size: 24
-                                }, void 0, false, {
-                                    fileName: "[project]/components/Navigation/Header.tsx",
-                                    lineNumber: 90,
-                                    columnNumber: 43
-                                }, ("TURBOPACK compile-time value", void 0))
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            onClick: ()=>setIsOpen(!isOpen),
+                            className: "lg:hidden p-2 text-foreground hover:text-primary",
+                            "aria-label": isOpen ? "Close menu" : "Open menu",
+                            children: isOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
+                                size: 24
                             }, void 0, false, {
                                 fileName: "[project]/components/Navigation/Header.tsx",
-                                lineNumber: 86,
-                                columnNumber: 13
+                                lineNumber: 87,
+                                columnNumber: 23
+                            }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Menu$3e$__["Menu"], {
+                                size: 24
+                            }, void 0, false, {
+                                fileName: "[project]/components/Navigation/Header.tsx",
+                                lineNumber: 87,
+                                columnNumber: 41
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/components/Navigation/Header.tsx",
-                            lineNumber: 85,
+                            lineNumber: 82,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Navigation/Header.tsx",
-                    lineNumber: 45,
+                    lineNumber: 39,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 isOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "md:hidden",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "px-2 pt-2 pb-3 space-y-1 bg-[hsl(266_57%_8%)] backdrop-blur-md border-b border-border",
-                        children: [
-                            navItems.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    onClick: ()=>scrollToSection(item.href),
-                                    className: `text-white hover:text-[hsl(271_67%_51%)] block px-3 py-2 text-base font-medium w-full text-left transition-colors ${activeSection === item.href.slice(1) ? 'text-[hsl(271_67%_51%)]' : ''}`,
-                                    children: item.name
-                                }, item.name, false, {
-                                    fileName: "[project]/components/Navigation/Header.tsx",
-                                    lineNumber: 100,
-                                    columnNumber: 17
-                                }, ("TURBOPACK compile-time value", void 0))),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "pt-2",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                    onClick: ()=>scrollToSection("#contact"),
-                                    className: "btn-glow w-full px-6 py-2 text-sm font-semibold rounded-full",
-                                    children: "Hire Me"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/Navigation/Header.tsx",
-                                    lineNumber: 111,
-                                    columnNumber: 17
-                                }, ("TURBOPACK compile-time value", void 0))
+                    className: "lg:hidden pb-4 space-y-1",
+                    children: [
+                        navItems.map((item)=>{
+                            const isActive = activeSection === item.href.slice(1);
+                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                onClick: ()=>scrollToSection(item.href),
+                                className: `block w-full rounded-lg px-3 py-2 text-left text-base font-medium transition-colors ${isActive ? "bg-primary-soft text-primary" : "text-foreground hover:bg-primary-soft hover:text-primary"}`,
+                                children: item.name
+                            }, item.name, false, {
+                                fileName: "[project]/components/Navigation/Header.tsx",
+                                lineNumber: 97,
+                                columnNumber: 17
+                            }, ("TURBOPACK compile-time value", void 0));
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "pt-2",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                onClick: ()=>scrollToSection("#contact"),
+                                className: "btn-glow w-full text-sm font-semibold rounded-full",
+                                children: "Hire Me"
                             }, void 0, false, {
                                 fileName: "[project]/components/Navigation/Header.tsx",
-                                lineNumber: 110,
+                                lineNumber: 111,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/Navigation/Header.tsx",
-                        lineNumber: 98,
-                        columnNumber: 13
-                    }, ("TURBOPACK compile-time value", void 0))
-                }, void 0, false, {
+                        }, void 0, false, {
+                            fileName: "[project]/components/Navigation/Header.tsx",
+                            lineNumber: 110,
+                            columnNumber: 13
+                        }, ("TURBOPACK compile-time value", void 0))
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/components/Navigation/Header.tsx",
-                    lineNumber: 97,
+                    lineNumber: 93,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/components/Navigation/Header.tsx",
-            lineNumber: 44,
+            lineNumber: 38,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/components/Navigation/Header.tsx",
-        lineNumber: 37,
+        lineNumber: 31,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

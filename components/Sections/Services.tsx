@@ -1,70 +1,71 @@
-import { 
-  Code, 
-  Smartphone, 
-  Palette, 
-  Zap,
+import {
+  Code,
+  Smartphone,
+  Figma,
   Globe,
-  Settings
+  MessageCircle,
+  Accessibility,
 } from "lucide-react";
 
 const Services = () => {
   const services = [
     {
       icon: Code,
-      title: "Web Development",
-      description: "Custom web applications built with modern frameworks like React, Next.js, and TypeScript for optimal performance and scalability."
-    },
-    {
-      icon: Palette,
-      title: "UI Implementation",
-      description: "Pixel-perfect implementation of designs into responsive, interactive user interfaces with attention to detail and user experience."
+      title: "Web App Development",
+      description: "Responsive, interactive web applications built with React, Next.js and TypeScript, from booking flows and payments to dashboards.",
     },
     {
       icon: Smartphone,
-      title: "Responsive Design",
-      description: "Mobile-first development ensuring your website looks and works perfectly across all devices and screen sizes."
+      title: "Mobile Apps with Flutter",
+      description: "Cross-platform mobile apps built from scratch in Flutter and Dart, with clean screens and backend API integration.",
     },
     {
-      icon: Zap,
-      title: "Performance Optimization",
-      description: "Speed optimization, code splitting, and best practices to ensure your website loads fast and performs excellently."
+      icon: Figma,
+      title: "Figma to Pixel-Perfect UI",
+      description: "Translating Figma designs into faithful, reusable UI components with Tailwind CSS, Shadcn UI and CSS animations.",
     },
     {
       icon: Globe,
-      title: "API Integration",
-      description: "Seamless integration with third-party APIs, databases, and services to create dynamic and data-driven applications."
+      title: "API & Backend Integration",
+      description: "Connecting frontends to REST APIs and Supabase, with state handled cleanly through Redux Toolkit, React Query or Context.",
     },
     {
-      icon: Settings,
-      title: "Maintenance & Support",
-      description: "Ongoing maintenance, updates, and technical support to keep your website running smoothly and securely."
-    }
+      icon: MessageCircle,
+      title: "Third-Party SDK Integration",
+      description: "Integrating platforms like Meta/WhatsApp so customers can browse and order directly from the apps they already use.",
+    },
+    {
+      icon: Accessibility,
+      title: "Responsive & Accessible Design",
+      description: "Layouts that work on every screen size and for every user, tested and debugged with Chrome DevTools across devices.",
+    },
   ];
 
   return (
-    <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 bg-black">
+    <section id="services" className="py-24 px-4 sm:px-6 lg:px-8 bg-surface">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 slide-up">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-            My <span className="text-transparent bg-clip-text bg-[linear-gradient(135deg,hsl(var(--purple-deep)),hsl(var(--purple-bright)))]">Services</span>
+        <div className="text-center mb-14 slide-up">
+          <span className="eyebrow">Services</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-5">
+            What I <span className="text-gradient">Offer</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive web development services to bring your vision to life
+            Web and mobile development to bring your product to life
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <div
                 key={service.title}
-                className={`gradient-card p-8 rounded-xl text-center hover:shadow-glow transition-all duration-300 slide-up delay-${Math.min(400, (index + 1) * 100)}`}
+                className={`gradient-card card-hover rounded-2xl p-8 slide-up delay-${Math.min(400, (index + 1) * 100)}`}
               >
-                <div className="mb-6 text-[hsl(271_67%_51%)]">
-                  <Icon size={48} className="mx-auto" />
+                <div className="icon-tile w-14 h-14 mb-6">
+                  <Icon size={26} />
                 </div>
-                <h3 className="text-xl font-semibold text-[hsl(0_0%_100%)] mb-4">
+                <h3 className="text-xl font-semibold text-foreground mb-3">
                   {service.title}
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">

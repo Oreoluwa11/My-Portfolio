@@ -1,13 +1,13 @@
 export const SITE_CONFIG = {
   name: "Anoba Rahmat",
-  title: "Frontend Developer",
-  description: "Passionate about creating beautiful, responsive web experiences with modern technologies.",
-  url: "https://johndoe.dev",
-  ogImage: "/og-image.jpg",
+  title: "Frontend Engineer",
+  description: "Frontend Engineer building responsive, interactive and user-focused web and mobile applications with React, Next.js, TypeScript and Flutter.",
+  url: "https://anoba-rahmat.vercel.app",
+  email: "rahmatanoba1@gmail.com",
   links: {
-    github: "https://github.com/johndoe",
-    linkedin: "https://linkedin.com/in/johndoe",
-    twitter: "https://twitter.com/johndoe",
+    github: "https://github.com/Oreoluwa11",
+    linkedin: "https://www.linkedin.com/in/anoba-rahmat-042833286/",
+    x: "https://x.com/thattechhijabi_",
   },
 };
 

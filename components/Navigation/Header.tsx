@@ -1,120 +1,119 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NAVIGATION_ITEMS } from "@/lib/constants";
 import { useScrollSpy } from "@/public/hooks/useScrollSpy";
 
+const SECTION_IDS = ["hero", "about", "skills", "portfolio", "services", "resume", "contact"];
+
+const navItems = [{ name: "Home", href: "#hero" }, ...NAVIGATION_ITEMS];
+
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const activeSection = useScrollSpy(['hero', 'about', 'skills', 'portfolio', 'services', 'resume', 'contact']);
+  const activeSection = useScrollSpy(SECTION_IDS);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
-    { name: "Home", href: "#hero" },
-    ...NAVIGATION_ITEMS
-  ];
-
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     setIsOpen(false);
   };
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[hsl(266_57%_8%)] backdrop-blur-md border-b border-border shadow-lg"
+        isScrolled || isOpen
+          ? "bg-white/85 backdrop-blur-md border-b border-border shadow-sm"
           : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex-shrink-0">
-            <button
-              onClick={() => scrollToSection("#hero")}
-              className="text-3xl font-bold text-white"
-            >
-              Anoba<span className="text-[hsl(271_67%_51%)]">Rahmat</span>
-            </button>
-          </div>
+          <button
+            onClick={() => scrollToSection("#hero")}
+            className="font-display text-2xl font-bold text-foreground"
+          >
+            Anoba<span className="text-primary">Rahmat</span>
+          </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              {navItems.map((item) => (
+          <div className="hidden lg:flex items-center gap-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className={`text-white hover:text-[hsl(271_67%_51%)] px-3 py-2 text-sm font-medium transition-colors relative group ${
-                    activeSection === item.href.slice(1) ? 'text-[hsl(271_67%_51%)]' : ''
+                  className={`relative px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive ? "text-primary" : "text-muted-foreground hover:text-primary"
                   }`}
                 >
                   {item.name}
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[hsl(271_67%_51%)] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                  <span
+                    className={`absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-primary transition-transform origin-left ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
           {/* Hire Me Button */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Button
               onClick={() => scrollToSection("#contact")}
-              className="btn-glow px-6 py-2 text-sm font-semibold rounded-full"
+              className="btn-glow px-6 text-sm font-semibold rounded-full"
             >
               Hire Me
             </Button>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-white hover:text-[hsl(271_67%_51%)] p-2"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden p-2 text-foreground hover:text-primary"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-[hsl(266_57%_8%)] backdrop-blur-md border-b border-border">
-              {navItems.map((item) => (
+          <div className="lg:hidden pb-4 space-y-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className={`text-white hover:text-[hsl(271_67%_51%)] block px-3 py-2 text-base font-medium w-full text-left transition-colors ${
-                    activeSection === item.href.slice(1) ? 'text-[hsl(271_67%_51%)]' : ''
+                  className={`block w-full rounded-lg px-3 py-2 text-left text-base font-medium transition-colors ${
+                    isActive
+                      ? "bg-primary-soft text-primary"
+                      : "text-foreground hover:bg-primary-soft hover:text-primary"
                   }`}
                 >
                   {item.name}
                 </button>
-              ))}
-              <div className="pt-2">
-                <Button
-                  onClick={() => scrollToSection("#contact")}
-                  className="btn-glow w-full px-6 py-2 text-sm font-semibold rounded-full"
-                >
-                  Hire Me
-                </Button>
-              </div>
+              );
+            })}
+            <div className="pt-2">
+              <Button
+                onClick={() => scrollToSection("#contact")}
+                className="btn-glow w-full text-sm font-semibold rounded-full"
+              >
+                Hire Me
+              </Button>
             </div>
           </div>
         )}
