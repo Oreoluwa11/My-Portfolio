@@ -12,7 +12,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="hero-bg relative overflow-hidden min-h-screen flex items-center px-4 sm:px-6 lg:px-8 pt-28 pb-20"
+      className="hero-bg relative overflow-hidden min-h-svh flex items-center px-4 sm:px-6 lg:px-8 pt-28 pb-20"
     >
       <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-16 items-center">
         {/* Text */}

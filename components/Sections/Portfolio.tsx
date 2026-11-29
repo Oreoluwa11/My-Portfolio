@@ -106,8 +106,8 @@ const BrowserFrame = ({ project, flip }: { project: Project; flip: boolean }) =>
   >
     {/* Purple glow behind the window */}
     <div
-      className={`absolute -inset-3 sm:-inset-5 rounded-[2rem] bg-linear-to-br from-violet-400/50 via-fuchsia-300/30 to-transparent blur-2xl transition-opacity duration-500 opacity-60 group-hover/frame:opacity-100 ${
-        flip ? "-rotate-3" : "rotate-3"
+      className={`absolute inset-0 sm:-inset-5 rounded-[2rem] bg-linear-to-br from-violet-400/50 via-fuchsia-300/30 to-transparent blur-2xl transition-opacity duration-500 opacity-60 group-hover/frame:opacity-100 ${
+        flip ? "lg:-rotate-3" : "lg:rotate-3"
       }`}
     />
 
@@ -225,7 +225,7 @@ const SubHeading = ({ label, title, text }: { label: string; title: string; text
 
 const Portfolio = () => {
   return (
-    <section id="portfolio" className="py-24 px-4 sm:px-6 lg:px-8 bg-background overflow-hidden">
+    <section id="portfolio" className="relative isolate py-24 px-4 sm:px-6 lg:px-8 bg-background overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16 slide-up">
           <span className="eyebrow">Work</span>

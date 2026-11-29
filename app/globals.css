@@ -88,6 +88,14 @@
 
   html {
     scroll-behavior: smooth;
+    /* Phones (esp. iOS Safari) can let decorative glows cause sideways wobble.
+       `clip` stops that without breaking position: sticky like `hidden` would. */
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   body {
