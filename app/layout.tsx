@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Inter, Poppins } from "next/font/google";
 import Header from "@/components/Navigation/Header";
 import Footer from "@/components/Navigation/Footer";
+import { Toaster } from "sonner";
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -18,10 +18,14 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "Rahmat | Portfolio",
-  description: "By Rahmat",
+  title: "Anoba Rahmat | Frontend Engineer",
+  description:
+    "Frontend Engineer in Lagos, Nigeria building responsive, user-focused web and mobile apps with React, Next.js, TypeScript and Flutter.",
+  metadataBase: new URL("https://anoba-rahmat.vercel.app"),
+  icons: {
+    icon: "/icon.svg",
+  },
 };
-
 
 export default function RootLayout({
   children,
@@ -30,14 +34,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${poppins.variable}`}
-      >
+      <body className={`${inter.variable} ${poppins.variable} font-sans`}>
         <Header />
-        <main className="">
-          {children}
-        </main>
+        <main>{children}</main>
         <Footer />
+        <Toaster position="bottom-right" theme="light" richColors closeButton />
       </body>
     </html>
   );
